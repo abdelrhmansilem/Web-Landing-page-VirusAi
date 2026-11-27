@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>VirusAI Documentation</title>
+  <meta name="description" content="VirusAI documentation: architecture, ports, install, supported systems.">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container" style="padding: 60px 20px; max-width: 900px; margin: 0 auto;">
+    <h1>VirusAI Documentation</h1>
+    <p><a href="index.html">← Back to landing page</a></p>
+
+    <details open>
+      <summary>Architecture & Ports</summary>
+      <div style="padding: 12px 0;">
+        <p>Engine REST API + SSE + embedded UI on <code>:8790</code>. Recording MitM proxy + fail-closed scope gate on <code>:8791</code>. Private PostgreSQL 16 cluster on <code>:8792</code>. All bound to localhost.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Supported Systems</summary>
+      <div style="padding: 12px 0;">
+        <ul>
+          <li>Windows x64 (installer + standalone zip)</li>
+          <li>Linux x64 / ARM64</li>
+          <li>macOS — request only (build planned for v0.3.0)</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>Install & Cold Start</summary>
+      <div style="padding: 12px 0;">
+        <p>Cold start reaches a usable UI in under 90 seconds. Standalone build writes <code>userdata/</code>, <code>data/</code>, <code>keys/</code> beside the executable; no system installation, no temp extraction.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Checksums</summary>
+      <div style="padding: 12px 0;">
+        <p>Verify downloads against <a href="SHA256SUMS-0.2.0-beta.1.txt">SHA256SUMS-0.2.0-beta.1.txt</a>.</p>
+      </div>
+    </details>
+  </div>
+</body>
+</html>

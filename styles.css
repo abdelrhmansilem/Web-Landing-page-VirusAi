@@ -702,14 +702,35 @@ code, pre {
   z-index: 2;
 }
 
+.smartscreen-notice {
+  max-width: 820px;
+  margin: 0 auto 32px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 18px;
+}
+
+.smartscreen-notice summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.smartscreen-notice .smartscreen-body {
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
 .download-nav-tabs {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
   margin: 40px 0 36px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: 6px;
+  padding: 6px 4px 12px;
 }
 
 .os-tab-btn {
@@ -717,6 +738,8 @@ code, pre {
   align-items: center;
   gap: 8px;
   padding: 9px 20px;
+  min-width: 96px;
+  justify-content: center;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-pill);

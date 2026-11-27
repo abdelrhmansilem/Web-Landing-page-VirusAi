@@ -1,12 +1,29 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>VirusAI — Private Offensive Security Workspace</title>
+  <title>VirusAI â€” Private Offensive Security Workspace</title>
   <meta name="description" content="A private offensive-security workspace. Single desktop binary with terminal, instrumented browser, and code editor, backed by an autonomous engine, private PostgreSQL, and recording proxy.">
   
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="canonical" href="https://virusai-web.vercel.app/">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VirusAI â€” Private Offensive Security Workspace">
+  <meta property="og:description" content="A private offensive-security workspace. Single desktop binary with terminal, instrumented browser, and code editor, backed by an autonomous engine, private PostgreSQL, and recording proxy.">
+  <meta property="og:image" content="https://virusai-web.vercel.app/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://virusai-web.vercel.app/">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VirusAI â€” Private Offensive Security Workspace">
+  <meta name="twitter:description" content="A private offensive-security workspace. Single desktop binary with terminal, instrumented browser, and code editor, backed by an autonomous engine, private PostgreSQL, and recording proxy.">
+  <meta name="twitter:image" content="https://virusai-web.vercel.app/assets/og-image.png">
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -237,6 +254,18 @@
         <p style="margin-top: 8px;">Available as a standalone executable with embedded UI and self-supervised database.</p>
       </div>
 
+      <!-- SmartScreen / Defender notice -->
+      <details class="smartscreen-notice">
+        <summary>Windows SmartScreen / Defender notice</summary>
+        <div class="smartscreen-body">
+          <p>This build is unsigned (beta). Windows SmartScreen may warn on first run; click "More info" then "Run anyway". The installer and standalone archive are published with a <a href="SHA256SUMS-0.2.0-beta.1.txt" target="_blank" rel="noopener">SHA256SUMS-0.2.0-beta.1.txt</a> file â€” verify the hash before running. Microsoft Defender SmartScreen reputation is pending submission (owner gate).</p>
+        </div>
+      </details>
+
+      <p style="text-align:center; margin: 0 0 24px; color: var(--text-muted); font-size: 0.9rem;">
+        Supported systems: Windows x64, Linux x64/ARM64, macOS (request only). Cold start reaches a usable UI in under 90 seconds. Artifacts publish with the release â€” see the <a href="https://github.com/abdelrhmansilem/VirusAI/releases" target="_blank" rel="noopener">releases page</a>. Checksums: <a href="SHA256SUMS-0.2.0-beta.1.txt" target="_blank" rel="noopener">SHA256SUMS-0.2.0-beta.1.txt</a>.
+      </p>
+
       <!-- OS Selection Tabs -->
       <div class="download-nav-tabs">
         <button class="os-tab-btn" data-os="windows">
@@ -259,8 +288,8 @@
           <div class="download-card highlight">
             <div class="card-top">
               <span class="card-badge">Recommended</span>
-              <div class="card-title">VirusAI Desktop Setup</div>
-              <div class="card-meta">Windows 10 / 11 (64-bit) &middot; v2.0.0</div>
+              <div class="card-title">VirusAI-Setup-0.2.0-beta.1.exe</div>
+              <div class="card-meta">Windows x64 &middot; installer &middot; v0.2.0-beta.1</div>
               <p>Installer package bundling the Electron shell, Go engine, and PostgreSQL 16 cluster.</p>
             </div>
             <a href="https://github.com/abdelrhmansilem/VirusAI/releases" target="_blank" rel="noopener" class="btn btn-primary">
@@ -271,9 +300,9 @@
           <div class="download-card">
             <div class="card-top">
               <span class="card-badge">Portable</span>
-              <div class="card-title">Portable Archive</div>
-              <div class="card-meta">Windows x64 (.zip) &middot; v2.0.0</div>
-              <p>Self-contained portable archive. Extract and launch <code>virusai.exe</code> with zero system installation.</p>
+              <div class="card-title">VirusAI-0.2.0-beta.1-Windows-Standalone.zip</div>
+              <div class="card-meta">Windows x64 &middot; standalone zip &middot; v0.2.0-beta.1</div>
+              <p>Standalone archive (no installer, no temp extraction). Writes <code>userdata/</code>, <code>data/</code>, <code>keys/</code> beside the executable. Extract and launch <code>virusai.exe</code>.</p>
             </div>
             <a href="https://github.com/abdelrhmansilem/VirusAI/releases" target="_blank" rel="noopener" class="btn btn-pill-ghost">
               Download .zip (Portable)
@@ -283,8 +312,8 @@
           <div class="download-card">
             <div class="card-top">
               <span class="card-badge">CLI Engine</span>
-              <div class="card-title">Engine Binary Only</div>
-              <div class="card-meta">Headless / Server Mode &middot; x64</div>
+              <div class="card-title">VirusAI-0.2.0-beta.1-Engine-Bundle.zip</div>
+              <div class="card-meta">Windows x64 &middot; engine bundle &middot; v0.2.0-beta.1</div>
               <p>Pure Go backend engine binary with embedded UI for headless security test benches.</p>
             </div>
             <a href="https://github.com/abdelrhmansilem/VirusAI/releases" target="_blank" rel="noopener" class="btn btn-pill-ghost">
@@ -355,8 +384,8 @@
               <div class="card-meta">M1 / M2 / M3 / M4 (.dmg) &middot; Universal</div>
               <p>Optimized for Apple Silicon ARM architecture with hardware-accelerated local inference support.</p>
             </div>
-            <a href="https://github.com/abdelrhmansilem/VirusAI/releases" target="_blank" rel="noopener" class="btn btn-primary">
-              Download Apple Silicon (.dmg)
+            <a href="mailto:abdelrhmansleem998@gmail.com?subject=VirusAI%20macOS%20access%20request" class="btn btn-primary" title="macOS build planned for v0.3.0">
+              Request Access
             </a>
           </div>
 
@@ -367,8 +396,8 @@
               <div class="card-meta">Intel Mac (.dmg) &middot; macOS 12+</div>
               <p>Native 64-bit installer for older x86_64 Apple MacBooks and Mac Pro workstations.</p>
             </div>
-            <a href="https://github.com/abdelrhmansilem/VirusAI/releases" target="_blank" rel="noopener" class="btn btn-pill-ghost">
-              Download Intel (.dmg)
+            <a href="mailto:abdelrhmansleem998@gmail.com?subject=VirusAI%20macOS%20access%20request" class="btn btn-pill-ghost" title="macOS build planned for v0.3.0">
+              Request Access
             </a>
           </div>
 
@@ -379,8 +408,8 @@
               <div class="card-meta">Terminal Package Manager</div>
               <p>Instant installation and seamless updates through standard Homebrew package management.</p>
             </div>
-            <a href="https://github.com/abdelrhmansilem/VirusAI" target="_blank" rel="noopener" class="btn btn-pill-ghost">
-              View Brew Formula
+            <a href="mailto:abdelrhmansleem998@gmail.com?subject=VirusAI%20macOS%20access%20request" class="btn btn-pill-ghost" title="macOS build planned for v0.3.0">
+              Request Access
             </a>
           </div>
         </div>
@@ -420,6 +449,7 @@
         <div class="footer-col">
           <h4>Resources</h4>
           <ul>
+            <li><a href="docs.html">Documentation</a></li>
             <li><a href="https://github.com/abdelrhmansilem/VirusAI/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Architecture Documentation</a></li>
             <li><a href="https://github.com/abdelrhmansilem/VirusAI/blob/main/SECURITY.md" target="_blank" rel="noopener">Security Model</a></li>
             <li><a href="https://github.com/abdelrhmansilem/VirusAI/blob/main/LICENSE" target="_blank" rel="noopener">AGPL-3.0 License</a></li>
