@@ -1314,3 +1314,18 @@ code, pre {
     padding: 24px;
   }
 }
+
+/* Narrow phones: the OS tabs wrap onto a second line instead of scrolling off-screen. */
+@media (max-width: 480px) {
+  .download-nav-tabs {
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+
+  .os-tab-btn {
+    padding: 8px 14px;
+    font-size: 0.82rem;
+  }
+}
