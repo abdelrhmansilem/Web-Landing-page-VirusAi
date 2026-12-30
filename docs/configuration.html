@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Configuration &amp; CLI — VirusAI Docs</title>
+  <meta name="description" content="VirusAI CLI flags, environment variables, runtime directory layout, and LLM provider pooling.">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs.css">
+</head>
+<body>
+  <div class="ambient-fog"></div>
+  <div class="ambient-noise"></div>
+
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="/" class="nav-brand">
+        <img src="/assets/logo.svg" alt="VirusAI Logo">
+        <span class="nav-brand-text">VirusAI</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/#showcase" class="nav-link">Workspace</a></li>
+        <li><a href="/docs" class="nav-link active">Docs</a></li>
+        <li><a href="/security" class="nav-link">Security &amp; VDP</a></li>
+        <li><a href="/#download" class="nav-link">Downloads</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="/#download" class="btn btn-sm btn-primary">Download Beta</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="container docs-layout">
+      <aside class="docs-sidebar" aria-label="Documentation navigation">
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-label">Getting Started</div>
+          <ul class="docs-sidebar-nav">
+            <li><a href="/docs" class="docs-sidebar-link">Overview &amp; Quick Start</a></li>
+            <li><a href="/docs/architecture" class="docs-sidebar-link">Architecture</a></li>
+            <li><a href="/docs/subsystems" class="docs-sidebar-link">Core Subsystems</a></li>
+          </ul>
+        </div>
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-label">Operations</div>
+          <ul class="docs-sidebar-nav">
+            <li><a href="/docs/configuration" class="docs-sidebar-link active">Configuration &amp; CLI</a></li>
+            <li><a href="/docs/building" class="docs-sidebar-link">Building from Source</a></li>
+          </ul>
+        </div>
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-label">Trust &amp; Policy</div>
+          <ul class="docs-sidebar-nav">
+            <li><a href="/security" class="docs-sidebar-link">Security &amp; VDP <span class="docs-sidebar-badge">Unpaid</span></a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <article class="docs-article">
+        <div class="docs-breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/docs">Docs</a> <span>/</span> <span>Configuration &amp; CLI</span></div>
+        <div class="docs-eyebrow">03 &middot; Reference</div>
+        <h1 class="docs-title">Configuration &amp; CLI</h1>
+        <p class="docs-lead">
+          VirusAI runs with zero configuration out of the box. Use these flags and environment variables when relocating data directories, running headless, or customizing CORS and PostgreSQL paths.
+        </p>
+
+        <h2>Engine CLI Flags</h2>
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Flag</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>-addr</code></td>
+                <td><code>127.0.0.1:8790</code></td>
+                <td>Listen address for the REST API, SSE/WebSocket streams, and embedded web UI.</td>
+              </tr>
+              <tr>
+                <td><code>-proxy</code></td>
+                <td><code>127.0.0.1:8791</code></td>
+                <td>Listen address for the recording MitM intercept proxy and scope gate.</td>
+              </tr>
+              <tr>
+                <td><code>-data</code></td>
+                <td><code>%APPDATA%\VirusAI\data</code></td>
+                <td>Relocates the <code>data/</code> directory (PostgreSQL cluster and traffic recordings). Signing keys remain isolated outside <code>data/</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Environment Variables</h2>
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Variable</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>VIRUSAI_PG_HOME</code></td>
+                <td>Explicit path to a PostgreSQL 16 installation directory (containing <code>bin/postgres</code> and <code>bin/initdb</code>). Overrides auto-discovery.</td>
+              </tr>
+              <tr>
+                <td><code>VIRUSAI_PG_DSN</code></td>
+                <td>External PostgreSQL DSN for tests or custom database setups.</td>
+              </tr>
+              <tr>
+                <td><code>VIRUSAI_JWT_KEY_DIR</code></td>
+                <td>Directory holding <code>jwt.key</code>. Kept outside browsable workspace directories by default.</td>
+              </tr>
+              <tr>
+                <td><code>VIRUSAI_CORS_ORIGINS</code></td>
+                <td>Comma-separated literal origins allowed to make credentialed cross-origin requests (e.g., <code>http://localhost:3000</code> during separate frontend dev).</td>
+              </tr>
+              <tr>
+                <td><code>VIRUSAI_PROMPT_BUDGET_TOKENS</code></td>
+                <td>Overrides the default <code>16000</code>-token system prompt ceiling used by the prompt budget check.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Runtime Directory Layout</h2>
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Path</th>
+                <th>Contents</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>data/pg/</code></td><td>Embedded PostgreSQL 16 cluster (<code>fsync = on</code>).</td></tr>
+              <tr><td><code>data/traffic/</code></td><td>Recorded HTTP flows (SQLite index) and proxy root CA (<code>_ca/mitmproxy-ca-cert.pem</code>).</td></tr>
+              <tr><td><code>keys/</code></td><td>Cryptographic keys (<code>jwt.key</code>, <code>secret.key</code>) kept separate from browsable workspaces.</td></tr>
+              <tr><td><code>settings.json</code></td><td>Port mappings, active workspace roots, and LLM provider profiles.</td></tr>
+              <tr><td><code>engine.log</code></td><td>Engine logs and initial setup token for headless launches.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>LLM Provider Pooling</h2>
+        <p>Configure one or more LLM profiles directly in <strong>System &rarr; LLM</strong>. Keys are encrypted at rest with AES-256-GCM (<code>enc:v1:</code>), and VirusAI supports failover across Anthropic Claude, OpenAI, Google Gemini, DeepSeek, and local Ollama endpoints.</p>
+
+        <div class="docs-callout">
+          <div class="docs-callout-title">API Key Safety</div>
+          <p>Model-listing requests enforce same-origin redirects so provider keys sent in <code>Authorization</code> or <code>x-api-key</code> are never forwarded to another host.</p>
+        </div>
+
+        <div class="docs-pager">
+          <a href="/docs/subsystems">
+            <span class="docs-pager-label">&larr; Previous</span>
+            <span class="docs-pager-title">Core Subsystems</span>
+          </a>
+          <a href="/docs/building" class="next">
+            <span class="docs-pager-label">Next &rarr;</span>
+            <span class="docs-pager-title">Building from Source</span>
+          </a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 VirusAI. Developed by Abdelrhman Silem. Licensed under GNU AGPL-3.0.</div>
+        <div><a href="/security" class="footer-email-link">Security &amp; VDP (Unpaid)</a> &middot; <a href="https://github.com/abdelrhmansilem/VirusAI" class="footer-email-link">GitHub</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

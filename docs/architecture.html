@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>System Architecture — VirusAI Docs</title>
+  <meta name="description" content="VirusAI system architecture: Go core engine, embedded PostgreSQL 16 via pgkit, recording MitM proxy, Electron 45 desktop shell, Next.js 16 SPA, and repository layout.">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs.css">
+</head>
+<body>
+  <div class="ambient-fog"></div>
+  <div class="ambient-noise"></div>
+
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="/" class="nav-brand">
+        <img src="/assets/logo.svg" alt="VirusAI Logo">
+        <span class="nav-brand-text">VirusAI</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/#showcase" class="nav-link">Workspace</a></li>
+        <li><a href="/docs" class="nav-link active">Docs</a></li>
+        <li><a href="/security" class="nav-link">Security &amp; VDP</a></li>
+        <li><a href="/#download" class="nav-link">Downloads</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="/#download" class="btn btn-sm btn-primary">Download Beta</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="container docs-layout">
+      <aside class="docs-sidebar" aria-label="Documentation navigation">
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-label">Getting Started</div>
+          <ul class="docs-sidebar-nav">
+            <li><a href="/docs" class="docs-sidebar-link">Overview &amp; Quick Start</a></li>
+            <li><a href="/docs/architecture" class="docs-sidebar-link active">Architecture</a></li>
+            <li><a href="/docs/subsystems" class="docs-sidebar-link">Core Subsystems</a></li>
+          </ul>
+        </div>
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-label">Operations</div>
+          <ul class="docs-sidebar-nav">
+            <li><a href="/docs/configuration" class="docs-sidebar-link">Configuration &amp; CLI</a></li>
+            <li><a href="/docs/building" class="docs-sidebar-link">Building from Source</a></li>
+          </ul>
+        </div>
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-label">Trust &amp; Policy</div>
+          <ul class="docs-sidebar-nav">
+            <li><a href="/security" class="docs-sidebar-link">Security &amp; VDP <span class="docs-sidebar-badge">Unpaid</span></a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <article class="docs-article">
+        <div class="docs-breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/docs">Docs</a> <span>/</span> <span>Architecture</span></div>
+        <div class="docs-eyebrow">01 &middot; Foundation</div>
+        <h1 class="docs-title">System Architecture</h1>
+        <p class="docs-lead">
+          VirusAI separates the UI surface (Electron desktop or browser SPA) from a single local Go engine binary that supervises PostgreSQL, terminates REST/SSE/WebSocket traffic, orchestrates autonomous agents, and enforces the fail-closed recording proxy.
+        </p>
+
+        <h2>High-Level Topology</h2>
+        <div class="docs-code-wrap">
+          <div class="docs-code-head"><span>architecture</span></div>
+          <pre><code>┌──────────────────────────────────────────────────────────────────────┐
+│                         VIRUSAI WORKSPACE                            │
+│                                                                      │
+│  ┌──────────────────────────────┐  ┌──────────────────────────────┐  │
+│  │  Desktop Shell (Electron 45) │  │   Web Platform (Next.js 16)  │  │
+│  │  - Context-isolated preload  │  │   - Static SPA export        │  │
+│  │  - Native FsBridge jail      │  │   - WebSocket Xterm.js       │  │
+│  │  - WebContentsView tabs      │  │   - Sandboxed proxy view     │  │
+│  └──────────────┬───────────────┘  └──────────────┬───────────────┘  │
+│                 └────────────────┬────────────────┘                  │
+│                        HTTP REST / SSE / WS (:8790)                  │
+│                                  ▼                                   │
+│                    CORE ENGINE (Go · cmd/virusai)                    │
+│   agent/ · guard/ · identities/ · pty/ · report/ · llmpool/ · db/    │
+│                 ┌────────────────┴────────────────┐                  │
+│                 ▼                                 ▼                  │
+│    Embedded PostgreSQL 16 (:8792)     Recording MitM Proxy (:8791)   │
+│    - Supervised via pgkit             - Fail-closed scope gate       │
+│    - Loopback-only, fsync=on          - RSA-3072 root CA             │
+│    - Zero Docker / external DB        - Per-task traffic attribution │
+└──────────────────────────────────────────────────────────────────────┘</code></pre>
+        </div>
+
+        <h2>Design Principles</h2>
+        <ul>
+          <li><strong>Single-machine sovereignty:</strong> All services bind to <code>127.0.0.1</code> by default. There is no cloud control plane, no mandatory account, and no telemetry.</li>
+          <li><strong>Fail-closed by default:</strong> Outbound requests without a matching task scope are rejected with HTTP <code>403</code> before a socket is dialed. Empty task scopes admit nothing, and pinned approvals cannot bypass scope rules.</li>
+          <li><strong>Embedded durability:</strong> <code>pgkit</code> manages a private PostgreSQL 16 cluster with <code>fsync=on</code> and <code>full_page_writes=on</code>. It automatically locates binaries via <code>VIRUSAI_PG_HOME</code>, next to the executable, <code>PATH</code>, or standard OS install directories.</li>
+          <li><strong>Hunting chain separation:</strong> Threat modeling, discovery (<code>add_finding</code>), critique, validation (PoC + clean-session replay), and reporting (<code>report_finding</code>) are capability-gated stages backed by persistent tables and audit events.</li>
+        </ul>
+
+        <h2>Repository Layout</h2>
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Directory</th>
+                <th>Responsibility</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>agent/</code></td><td>Autonomous planner/hunter/validator loops, scan modes, prompt budget, hunting chain gates, and threat model tools.</td></tr>
+              <tr><td><code>cmd/virusai/</code></td><td>Engine entry point, CLI flags, and embedded static UI wiring.</td></tr>
+              <tr><td><code>db/</code></td><td>PostgreSQL migrations, threat models, findings state machine, coverage ledger, notes/todos, and violation logs.</td></tr>
+              <tr><td><code>desktop/</code></td><td>Electron 45 main process, preload bridge, <code>FsBridge</code> workspace jail, and <code>certpin</code> proxy CA pinning.</td></tr>
+              <tr><td><code>egress/</code></td><td>Outbound network dialers and SSRF protections.</td></tr>
+              <tr><td><code>guard/</code></td><td>Safety guardrails, block codes (including <code>TARGET_OUT_OF_SCOPE</code>), and command execution approvals.</td></tr>
+              <tr><td><code>identities/</code></td><td>Pure-Go disposable email accounts and automated OTP/verification link extraction.</td></tr>
+              <tr><td><code>intercept/</code></td><td>Live HTTP interception queue, target gate, and tool target extraction.</td></tr>
+              <tr><td><code>llmpool/</code></td><td>Multi-provider LLM pooling, failover, and AES-256-GCM API key encryption.</td></tr>
+              <tr><td><code>pgkit/</code></td><td>Embedded PostgreSQL 16 supervisor and cross-platform binary locator.</td></tr>
+              <tr><td><code>pty/</code></td><td>Concurrent ConPTY / WinPTY / Unix PTY session supervisor.</td></tr>
+              <tr><td><code>report/</code></td><td>CVSS v3.1 base scoring and finding report generation.</td></tr>
+              <tr><td><code>server/</code></td><td>REST API, auth/JWT, CORS middleware, SSE/WebSocket handlers, browser proxy, and tool registration.</td></tr>
+              <tr><td><code>skills/</code></td><td>Bundled offensive security skill library (<code>SKILL.md</code> format).</td></tr>
+              <tr><td><code>specs/</code></td><td>Spec Kit phase specifications and task trackers (<code>001</code>–<code>024</code>).</td></tr>
+              <tr><td><code>traffic/</code></td><td>Embedded recording MitM proxy, RSA-3072 CA generator, SQLite exchange index, and scope gate addon.</td></tr>
+              <tr><td><code>web/</code></td><td>Next.js 16 / React 19 / Tailwind CSS 4 web UI exported statically into the engine binary.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="docs-pager">
+          <a href="/docs">
+            <span class="docs-pager-label">&larr; Previous</span>
+            <span class="docs-pager-title">Overview &amp; Quick Start</span>
+          </a>
+          <a href="/docs/subsystems" class="next">
+            <span class="docs-pager-label">Next &rarr;</span>
+            <span class="docs-pager-title">Core Subsystems</span>
+          </a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 VirusAI. Developed by Abdelrhman Silem. Licensed under GNU AGPL-3.0.</div>
+        <div><a href="/security" class="footer-email-link">Security &amp; VDP (Unpaid)</a> &middot; <a href="https://github.com/abdelrhmansilem/VirusAI" class="footer-email-link">GitHub</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

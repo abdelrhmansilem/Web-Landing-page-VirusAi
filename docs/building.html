@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Building from Source — VirusAI Docs</title>
+  <meta name="description" content="How to build VirusAI from source: prerequisites, static web UI build, Go core engine with embedui, Electron desktop shell, testing, and AGPL-3.0 contributing guidelines.">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs.css">
+</head>
+<body>
+  <div class="ambient-fog"></div>
+  <div class="ambient-noise"></div>
+
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="/" class="nav-brand">
+        <img src="/assets/logo.svg" alt="VirusAI Logo">
+        <span class="nav-brand-text">VirusAI</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/#showcase" class="nav-link">Workspace</a></li>
+        <li><a href="/docs" class="nav-link active">Docs</a></li>
+        <li><a href="/security" class="nav-link">Security &amp; VDP</a></li>
+        <li><a href="/#download" class="nav-link">Downloads</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="/#download" class="btn btn-sm btn-primary">Download Beta</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="container docs-layout">
+      <aside class="docs-sidebar" aria-label="Documentation navigation">
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-label">Getting Started</div>
+          <ul class="docs-sidebar-nav">
+            <li><a href="/docs" class="docs-sidebar-link">Overview &amp; Quick Start</a></li>
+            <li><a href="/docs/architecture" class="docs-sidebar-link">Architecture</a></li>
+            <li><a href="/docs/subsystems" class="docs-sidebar-link">Core Subsystems</a></li>
+          </ul>
+        </div>
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-label">Operations</div>
+          <ul class="docs-sidebar-nav">
+            <li><a href="/docs/configuration" class="docs-sidebar-link">Configuration &amp; CLI</a></li>
+            <li><a href="/docs/building" class="docs-sidebar-link active">Building from Source</a></li>
+          </ul>
+        </div>
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-label">Trust &amp; Policy</div>
+          <ul class="docs-sidebar-nav">
+            <li><a href="/security" class="docs-sidebar-link">Security &amp; VDP <span class="docs-sidebar-badge">Unpaid</span></a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <article class="docs-article">
+        <div class="docs-breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/docs">Docs</a> <span>/</span> <span>Building from Source</span></div>
+        <div class="docs-eyebrow">04 &middot; Developers</div>
+        <h1 class="docs-title">Building from Source</h1>
+        <p class="docs-lead">
+          Build the static web UI, Go core engine, and Electron desktop shell directly from the repository.
+        </p>
+
+        <h2>Prerequisites</h2>
+        <ul>
+          <li><strong>Go 1.26+</strong></li>
+          <li><strong>Node.js 20+</strong> and <strong>npm</strong></li>
+          <li><strong>PostgreSQL 16</strong> (optional for isolated database tests; <code>pgkit</code> auto-discovers standard OS installs or honors <code>VIRUSAI_PG_HOME</code>).</li>
+        </ul>
+
+        <h2>Build Steps</h2>
+        <div class="docs-code-wrap">
+          <div class="docs-code-head"><span>shell / powershell</span><button class="docs-copy-btn" onclick="copyDocsCode(this)">Copy</button></div>
+          <pre><code>git clone https://github.com/abdelrhmansilem/VirusAI.git
+cd VirusAI
+
+# 1. Build the static Next.js Web UI
+cd web
+npm install
+npm run build:static
+cd ..
+
+# 2. Build the Go core engine (with embedded UI)
+go build -tags embedui -o virusai ./cmd/virusai
+
+# 3. Build the Electron desktop shell
+cd desktop
+npm install
+npm run build
+cd ..</code></pre>
+        </div>
+
+        <h2>Running Checks &amp; Tests</h2>
+        <div class="docs-code-wrap">
+          <div class="docs-code-head"><span>shell</span><button class="docs-copy-btn" onclick="copyDocsCode(this)">Copy</button></div>
+          <pre><code># Go formatting, vetting, and tests
+gofmt -l .
+go vet ./...
+go test ./...
+
+# Web lint/type checks
+cd web && npm run check
+
+# Desktop build &amp; main-process tests
+cd desktop && npm run build && npm test</code></pre>
+        </div>
+
+        <h2>Contributing &amp; License</h2>
+        <p>
+          Contributions are welcome under <strong>GNU AGPL-3.0</strong>. See the repository&apos;s <a href="https://github.com/abdelrhmansilem/VirusAI/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>, <a href="https://github.com/abdelrhmansilem/VirusAI/blob/main/CODE_OF_CONDUCT.md">CODE_OF_CONDUCT.md</a>, and <a href="/security">Security Policy &amp; VDP (unpaid)</a> before opening a pull request.
+        </p>
+
+        <div class="docs-pager">
+          <a href="/docs/configuration">
+            <span class="docs-pager-label">&larr; Previous</span>
+            <span class="docs-pager-title">Configuration &amp; CLI</span>
+          </a>
+          <a href="/security" class="next">
+            <span class="docs-pager-label">Trust &amp; Policy &rarr;</span>
+            <span class="docs-pager-title">Security Policy &amp; VDP</span>
+          </a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 VirusAI. Developed by Abdelrhman Silem. Licensed under GNU AGPL-3.0.</div>
+        <div><a href="/security" class="footer-email-link">Security &amp; VDP (Unpaid)</a> &middot; <a href="https://github.com/abdelrhmansilem/VirusAI" class="footer-email-link">GitHub</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+  <script>
+    function copyDocsCode(btn) {
+      const code = btn.closest('.docs-code-wrap').querySelector('code').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      });
+    }
+  </script>
+</body>
+</html>
