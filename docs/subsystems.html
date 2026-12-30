@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Core Subsystems — VirusAI Docs</title>
+  <meta name="description" content="Deep-dive into VirusAI subsystems: tri-pane IDE, proxy workbench, multi-shell terminal, instrumented browser, Omni AI copilot, disposable identities, skills, and findings engine.">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs.css">
+</head>
+<body>
+  <div class="ambient-fog"></div>
+  <div class="ambient-noise"></div>
+
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="/" class="nav-brand">
+        <img src="/assets/logo.svg" alt="VirusAI Logo">
+        <span class="nav-brand-text">VirusAI</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/#showcase" class="nav-link">Workspace</a></li>
+        <li><a href="/docs" class="nav-link active">Docs</a></li>
+        <li><a href="/security" class="nav-link">Security &amp; VDP</a></li>
+        <li><a href="/#download" class="nav-link">Downloads</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="/#download" class="btn btn-sm btn-primary">Download Beta</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="container docs-layout">
+      <aside class="docs-sidebar" aria-label="Documentation navigation">
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-label">Getting Started</div>
+          <ul class="docs-sidebar-nav">
+            <li><a href="/docs" class="docs-sidebar-link">Overview &amp; Quick Start</a></li>
+            <li><a href="/docs/architecture" class="docs-sidebar-link">Architecture</a></li>
+            <li><a href="/docs/subsystems" class="docs-sidebar-link active">Core Subsystems</a></li>
+          </ul>
+        </div>
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-label">Operations</div>
+          <ul class="docs-sidebar-nav">
+            <li><a href="/docs/configuration" class="docs-sidebar-link">Configuration &amp; CLI</a></li>
+            <li><a href="/docs/building" class="docs-sidebar-link">Building from Source</a></li>
+          </ul>
+        </div>
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-label">Trust &amp; Policy</div>
+          <ul class="docs-sidebar-nav">
+            <li><a href="/security" class="docs-sidebar-link">Security &amp; VDP <span class="docs-sidebar-badge">Unpaid</span></a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <article class="docs-article">
+        <div class="docs-breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/docs">Docs</a> <span>/</span> <span>Core Subsystems</span></div>
+        <div class="docs-eyebrow">02 &middot; Capabilities</div>
+        <h1 class="docs-title">Core Subsystems</h1>
+        <p class="docs-lead">
+          Every pane inside VirusAI shares the same task scope, traffic store, workspace root, and evidence graph—so manual testing and autonomous workflows reinforce each other without copy-pasting.
+        </p>
+
+        <h2>1. Tri-Pane Security IDE</h2>
+        <ul>
+          <li><strong>Jailed workspace file tree:</strong> Scoped to the active project root on both Web (<code>/api/workspace/*</code>) and Desktop (<code>FsBridge</code> with symlink ancestor validation).</li>
+          <li><strong>Review-first Markdown notes:</strong> Opens notes in rendered preview with quick switching to Raw Edit or Split View and direct clipboard image pasting.</li>
+        </ul>
+
+        <h2>2. Interceptor &amp; Proxy Workbench</h2>
+        <ul>
+          <li><strong>Two-way raw HTTP editor:</strong> Editing raw request text updates structured method/URL fields and vice versa.</li>
+          <li><strong>Live intercept queue:</strong> Pause outbound requests in <code>Pending</code>, inspect headers and body, then forward or drop.</li>
+          <li><strong>HTTP Repeater &amp; traffic attribution:</strong> Replay captured flows and bind requests directly to findings with per-task isolation.</li>
+          <li><strong>Fail-closed scope gate:</strong> Unapproved hosts return HTTP <code>403</code> before dialing upstream; empty task scopes never admit targets.</li>
+        </ul>
+
+        <h2>3. Multi-Shell Interactive Terminal</h2>
+        <ul>
+          <li>Runs native PowerShell and WSL/Unix shells side-by-side in independent tabs or split panes.</li>
+          <li>Full ANSI color/cursor support via ConPTY/WinPTY on desktop and WebSocket-streamed <code>@xterm/xterm</code> on web.</li>
+        </ul>
+
+        <h2>4. Instrumented Security Browser</h2>
+        <ul>
+          <li>Routes traffic through the local recording proxy (<code>127.0.0.1:8791</code>) with the proxy root CA pinned on desktop and enforced in web proxy-view mode.</li>
+          <li>Blocks unsafe schemes (<code>file:///</code>, <code>javascript:</code>, <code>vbscript:</code>) and sandboxes web proxy-view responses with CSP <code>sandbox</code>.</li>
+        </ul>
+
+        <h2>5. Omni AI Copilot &amp; Hunting Chain</h2>
+        <ul>
+          <li><strong>Context-aware HUD (<code>Ctrl+Space</code>):</strong> Inspects terminal scrollback, open files, browser state, proxy traffic, and findings.</li>
+          <li><strong>Shared threat model:</strong> <code>get_threat_model</code>, <code>save_threat_model</code>, and append-only <code>amend_threat_model</code> keep hunters aligned to one target model before spawning.</li>
+          <li><strong>Enforced hunting chain:</strong> Hunters record candidates with <code>add_finding</code> (and nuclei hits enter the same candidate path from <code>ingest_scan_output</code>). Critique and validation require a PoC and clean-session replay. Only <code>report</code>-capable roles may call <code>report_finding</code>.</li>
+          <li><strong>Coverage &amp; finish gate:</strong> <code>list_coverage</code>, <code>update_coverage</code>, run notes, todos, private <code>think</code>, and <code>finish_scan</code> prevent runs from closing while amendments or follow-ups remain open.</li>
+          <li><strong>Prompt budget guard:</strong> Built-in prompts stay under a bounded token ceiling (default <code>16000</code> tokens, configurable via <code>VIRUSAI_PROMPT_BUDGET_TOKENS</code>).</li>
+        </ul>
+
+        <h2>6. Disposable Identities &amp; OTP Engine</h2>
+        <p>Pure-Go disposable email provisioning with background polling, regex OTP/link extraction, and direct attachment to findings as proof of registration or recovery flows.</p>
+
+        <h2>7. Offensive Security Skills Library</h2>
+        <p>50 curated skills under <code>skills/</code> covering API recon and security, asset discovery, code auditing, patch diffing, reverse engineering, browser automation, and scope enforcement.</p>
+
+        <h2>8. Findings &amp; Reporting Engine</h2>
+        <ul>
+          <li>Severity classification with <strong>CVSS v3.1</strong> base scoring computed server-side.</li>
+          <li>Traffic evidence binding and one-click PoC retesting.</li>
+          <li>Export reports to Markdown, JSON, and PDF.</li>
+        </ul>
+
+        <div class="docs-pager">
+          <a href="/docs/architecture">
+            <span class="docs-pager-label">&larr; Previous</span>
+            <span class="docs-pager-title">System Architecture</span>
+          </a>
+          <a href="/docs/configuration" class="next">
+            <span class="docs-pager-label">Next &rarr;</span>
+            <span class="docs-pager-title">Configuration &amp; CLI</span>
+          </a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div>&copy; 2026 VirusAI. Developed by Abdelrhman Silem. Licensed under GNU AGPL-3.0.</div>
+        <div><a href="/security" class="footer-email-link">Security &amp; VDP (Unpaid)</a> &middot; <a href="https://github.com/abdelrhmansilem/VirusAI" class="footer-email-link">GitHub</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

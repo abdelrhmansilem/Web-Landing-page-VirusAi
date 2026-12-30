@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Security Policy &amp; VDP — VirusAI</title>
+  <meta name="description" content="VirusAI Security Policy and unpaid Vulnerability Disclosure Program (VDP). Anyone is welcome to review the code and responsibly disclose vulnerabilities.">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs.css">
+</head>
+<body>
+  <div class="ambient-fog"></div>
+  <div class="ambient-noise"></div>
+
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="/" class="nav-brand">
+        <img src="/assets/logo.svg" alt="VirusAI Logo">
+        <span class="nav-brand-text">VirusAI</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/#showcase" class="nav-link">Workspace</a></li>
+        <li><a href="/docs" class="nav-link">Docs</a></li>
+        <li><a href="/security" class="nav-link active">Security &amp; VDP</a></li>
+        <li><a href="/#download" class="nav-link">Downloads</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="https://github.com/abdelrhmansilem/VirusAI/security/advisories/new" class="btn btn-sm btn-primary">Report Vulnerability</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="container docs-layout">
+      <aside class="docs-sidebar" aria-label="Security navigation">
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-label">On This Page</div>
+          <ul class="docs-sidebar-nav">
+            <li><a href="#vdp" class="docs-sidebar-link active">VDP Overview <span class="docs-sidebar-badge">Unpaid</span></a></li>
+            <li><a href="#supported" class="docs-sidebar-link">Supported Versions</a></li>
+            <li><a href="#scope" class="docs-sidebar-link">Scope</a></li>
+            <li><a href="#rules" class="docs-sidebar-link">Safe Harbor &amp; Rules</a></li>
+            <li><a href="#report" class="docs-sidebar-link">How to Report</a></li>
+            <li><a href="#boundaries" class="docs-sidebar-link">Security Model</a></li>
+          </ul>
+        </div>
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-label">Documentation</div>
+          <ul class="docs-sidebar-nav">
+            <li><a href="/docs" class="docs-sidebar-link">Docs Home</a></li>
+            <li><a href="/docs/architecture" class="docs-sidebar-link">Architecture</a></li>
+            <li><a href="/docs/configuration" class="docs-sidebar-link">Configuration &amp; CLI</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <article class="docs-article">
+        <div class="docs-breadcrumb"><a href="/">Home</a> <span>/</span> <span>Security &amp; VDP</span></div>
+        <div class="docs-eyebrow">Vulnerability Disclosure Program &middot; Voluntary &amp; Unpaid</div>
+        <h1 class="docs-title">Security Policy &amp; VDP</h1>
+        <p class="docs-lead">
+          Security researchers, contributors, and operators are welcome to review the VirusAI source code and hunt for vulnerabilities under this Vulnerability Disclosure Program (VDP).
+        </p>
+
+        <div class="docs-callout red" id="vdp">
+          <div class="docs-callout-title">Unpaid Program &mdash; No Cash Bounties</div>
+          <p>
+            This is a <strong>voluntary, unpaid Vulnerability Disclosure Program (VDP)</strong>. VirusAI does <strong>not</strong> offer cash bounties, monetary rewards, or paid bug bounties. Valid findings receive maintainer acknowledgment and, if you wish, public credit in release notes and the corresponding GitHub Security Advisory after a fix is released.
+          </p>
+        </div>
+
+        <div class="security-stats">
+          <div class="security-stat">
+            <div class="security-stat-label">Program Type</div>
+            <div class="security-stat-value">Open VDP (Unpaid)</div>
+          </div>
+          <div class="security-stat">
+            <div class="security-stat-label">Rewards</div>
+            <div class="security-stat-value">Credit &amp; Recognition</div>
+          </div>
+          <div class="security-stat">
+            <div class="security-stat-label">Disclosure Channel</div>
+            <div class="security-stat-value">GitHub Advisories</div>
+          </div>
+        </div>
+
+        <h2 id="supported">Supported Versions</h2>
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Version</th>
+                <th>Status</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>0.2.x (beta)</code></td>
+                <td><span class="pill-ok">Supported</span></td>
+                <td>Active <code>main</code> release line (engine <code>0.2.0-beta</code>, desktop <code>0.2.0-beta.1</code>).</td>
+              </tr>
+              <tr>
+                <td><code>0.1.x (beta)</code></td>
+                <td><span class="pill-no">Unsupported</span></td>
+                <td>Superseded by <code>0.2.x</code>; please reproduce on the latest commit before reporting.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="scope">Program Scope</h2>
+        <h3>In Scope</h3>
+        <ul>
+          <li>Go core engine, REST/SSE/WebSocket APIs, authentication, and session management (<code>server/</code>, <code>cmd/</code>).</li>
+          <li>Fail-closed target scope gate, recording MitM proxy, and outbound egress guards (<code>intercept/</code>, <code>traffic/</code>, <code>egress/</code>, <code>guard/</code>).</li>
+          <li>Agent orchestration, role/capability enforcement, and hunting-chain gates (<code>agent/</code>, <code>db/</code>).</li>
+          <li>Embedded PostgreSQL supervision (<code>pgkit/</code>) and encrypted credential storage (<code>llmpool/</code>).</li>
+          <li>Electron desktop shell, IPC bridge, and workspace jail (<code>desktop/src/main/fsbridge.ts</code>).</li>
+          <li>Next.js web UI (<code>web/</code>) for XSS, CSRF, auth bypass, or privilege escalation.</li>
+        </ul>
+
+        <h3>Out of Scope</h3>
+        <ul>
+          <li>Third-party targets, external APIs, or infrastructure you do not own.</li>
+          <li>Other users&apos; local or hosted VirusAI instances.</li>
+          <li>Denial-of-service flooding, spam, or social engineering against maintainers or GitHub infrastructure.</li>
+          <li>Theoretical findings or dependency scanner output without a realistic attack path or impact (though dependency bump PRs are always welcome).</li>
+          <li>Issues caused solely by running offensive tools without operator authorization.</li>
+        </ul>
+
+        <h2 id="rules">Rules of Engagement &amp; Safe Harbor</h2>
+        <ol>
+          <li><strong>Test only your own local instance</strong> of VirusAI and assets you own or are explicitly authorized to assess.</li>
+          <li><strong>Respect privacy:</strong> never access, modify, or exfiltrate data belonging to others.</li>
+          <li><strong>Coordinated disclosure:</strong> do not publish exploit details or advisories before a fix has been released and confirmed.</li>
+          <li><strong>Act in good faith:</strong> avoid destructive actions, automated flooding, or unnecessary disruption.</li>
+        </ol>
+        <p>Good-faith security research conducted in accordance with these guidelines is welcomed and appreciated by the VirusAI project.</p>
+
+        <h2 id="report">How to Report a Vulnerability</h2>
+        <p><strong>Do not open a public GitHub issue or pull request</strong> containing exploit details or sensitive findings.</p>
+        <ol>
+          <li>Submit a confidential report via <a href="https://github.com/abdelrhmansilem/VirusAI/security/advisories/new">GitHub Private Vulnerability Reporting</a>.</li>
+          <li>For questions that do not contain sensitive PoCs, you may also reach the maintainer at <a href="mailto:abdelrhmansleem998@gmail.com">abdelrhmansleem998@gmail.com</a>.</li>
+          <li>Include:
+            <ul>
+              <li>Affected component, file path(s), and version or commit SHA.</li>
+              <li>Minimal reproduction steps or proof-of-concept.</li>
+              <li>Impact assessment (which security boundary is crossed and preconditions).</li>
+              <li>Optional: suggested remediation and the name/handle you would like credited.</li>
+            </ul>
+          </li>
+        </ol>
+        <p>Triage and remediation happen on a <strong>best-effort</strong> community basis, prioritizing confirmed high-severity issues.</p>
+
+        <h2 id="boundaries">Security Model &amp; Defensive Boundaries</h2>
+        <ul>
+          <li><strong>Fail-Closed Scope Gate:</strong> All agent, tool, and browser proxy traffic passes through <code>127.0.0.1:8791</code>. Tasks with no declared scope admit no targets; out-of-scope requests are dropped with HTTP <code>403</code> before dialing. Approved pins never override an empty or out-of-scope task.</li>
+          <li><strong>Loopback &amp; SSRF Isolation:</strong> Engine, proxy, and embedded PostgreSQL (<code>127.0.0.1:8792</code>) bind to loopback by default. Outbound dialers and browser-view handlers block private, loopback, and cloud metadata addresses (<code>169.254.169.254</code>) and enforce redirect validation.</li>
+          <li><strong>Strict CORS Defaults:</strong> Unrelated local dev ports (such as <code>:3000</code>) are not trusted by default; separate dev servers must opt in via <code>VIRUSAI_CORS_ORIGINS</code>.</li>
+          <li><strong>Credential &amp; Session Hardening:</strong> API keys and secrets are encrypted at rest with AES-256-GCM (<code>enc:v1:</code>). Session cookies use <code>HttpOnly</code>, <code>SameSite=Strict</code> (<code>__Host-</code> over TLS). Query-string tokens (<code>?token=</code>) are restricted to an explicit allowlist of SSE/WebSocket routes.</li>
+          <li><strong>Auth &amp; Key-Leak Prevention:</strong> Unknown usernames spend a bcrypt round to avoid timing oracles; password changes stay consistent across settings and the <code>users</code> table and rotate JWT keys; model-listing clients refuse cross-origin redirects so <code>Authorization</code> and <code>x-api-key</code> are never forwarded.</li>
+          <li><strong>Desktop &amp; Filesystem Isolation:</strong> Electron runs with <code>contextIsolation: true</code> and <code>nodeIntegration: false</code>. <code>FsBridge</code> walks parent ancestors on <code>ENOENT</code> and renames so workspace symlinks cannot escape the project root. Newly generated proxy root CAs use RSA-3072.</li>
+        </ul>
+
+        <div class="docs-pager">
+          <a href="/docs">
+            <span class="docs-pager-label">&larr; Documentation</span>
+            <span class="docs-pager-title">Overview &amp; Quick Start</span>
+          </a>
+          <a href="https://github.com/abdelrhmansilem/VirusAI/security/advisories/new" class="next">
+            <span class="docs-pager-label">Private Channel &rarr;</span>
+            <span class="docs-pager-title">Submit Security Advisory</span>
+          </a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="nav-brand">
+            <img src="/assets/logo.svg" alt="VirusAI Logo">
+            <span class="nav-brand-text">VirusAI</span>
+          </a>
+          <p>An autonomous, sovereign offensive-security workspace engineered for professional penetration testing, bug bounty researchers, and red teams.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <ul>
+            <li><a href="/docs">Overview &amp; Quick Start</a></li>
+            <li><a href="/docs/architecture">Architecture</a></li>
+            <li><a href="/docs/subsystems">Core Subsystems</a></li>
+            <li><a href="/docs/configuration">Configuration &amp; CLI</a></li>
+            <li><a href="/docs/building">Building from Source</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Security &amp; Community</h4>
+          <ul>
+            <li><a href="/security">Security Policy &amp; VDP</a></li>
+            <li><a href="https://github.com/abdelrhmansilem/VirusAI">GitHub Repository</a></li>
+            <li><a href="https://github.com/abdelrhmansilem/VirusAI/security/advisories/new">Report a Vulnerability</a></li>
+            <li><a href="mailto:abdelrhmansleem998@gmail.com">Contact Developer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 VirusAI. Developed by Abdelrhman Silem. Licensed under GNU AGPL-3.0.</div>
+        <div>Security &amp; Inquiries: <a href="mailto:abdelrhmansleem998@gmail.com" class="footer-email-link">abdelrhmansleem998@gmail.com</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Documentation — VirusAI</title>
+  <meta name="description" content="Complete operator and developer documentation for VirusAI: architecture, subsystems, configuration, CLI flags, building from source, and security boundaries.">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs.css">
+</head>
+<body>
+  <div class="ambient-fog"></div>
+  <div class="ambient-noise"></div>
+
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="/" class="nav-brand">
+        <img src="/assets/logo.svg" alt="VirusAI Logo">
+        <span class="nav-brand-text">VirusAI</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/#showcase" class="nav-link">Workspace</a></li>
+        <li><a href="/docs" class="nav-link active">Docs</a></li>
+        <li><a href="/security" class="nav-link">Security &amp; VDP</a></li>
+        <li><a href="/#download" class="nav-link">Downloads</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="/#download" class="btn btn-sm btn-primary">Download Beta</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="container docs-layout">
+      <aside class="docs-sidebar" aria-label="Documentation navigation">
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-label">Getting Started</div>
+          <ul class="docs-sidebar-nav">
+            <li><a href="/docs" class="docs-sidebar-link active">Overview &amp; Quick Start</a></li>
+            <li><a href="/docs/architecture" class="docs-sidebar-link">Architecture</a></li>
+            <li><a href="/docs/subsystems" class="docs-sidebar-link">Core Subsystems</a></li>
+          </ul>
+        </div>
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-label">Operations</div>
+          <ul class="docs-sidebar-nav">
+            <li><a href="/docs/configuration" class="docs-sidebar-link">Configuration &amp; CLI</a></li>
+            <li><a href="/docs/building" class="docs-sidebar-link">Building from Source</a></li>
+          </ul>
+        </div>
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-label">Trust &amp; Policy</div>
+          <ul class="docs-sidebar-nav">
+            <li><a href="/security" class="docs-sidebar-link">Security &amp; VDP <span class="docs-sidebar-badge">Unpaid</span></a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <article class="docs-article">
+        <div class="docs-breadcrumb"><a href="/">Home</a> <span>/</span> <span>Docs</span></div>
+        <div class="docs-eyebrow">VirusAI Documentation &middot; v0.2.0-beta</div>
+        <h1 class="docs-title">Overview &amp; Quick Start</h1>
+        <p class="docs-lead">
+          VirusAI is a sovereign offensive-security workspace and autonomous penetration testing IDE for red teams, bug bounty hunters, and security engineers. It unifies a code editor, multi-shell terminal, instrumented browser, recording proxy, and AI copilot around a single local Go engine and embedded PostgreSQL 16 database.
+        </p>
+
+        <div class="docs-grid">
+          <a class="docs-card" href="/docs/architecture">
+            <span class="docs-card-kicker">01 &middot; Foundation</span>
+            <span class="docs-card-title">System Architecture</span>
+            <span class="docs-card-desc">Process boundaries, loopback ports, embedded PostgreSQL supervision, and repository layout.</span>
+          </a>
+          <a class="docs-card" href="/docs/subsystems">
+            <span class="docs-card-kicker">02 &middot; Capabilities</span>
+            <span class="docs-card-title">Core Subsystems</span>
+            <span class="docs-card-desc">Tri-pane IDE, proxy workbench, ConPTY multi-shells, Omni agent, disposable identities, skills, and reporting.</span>
+          </a>
+          <a class="docs-card" href="/docs/configuration">
+            <span class="docs-card-kicker">03 &middot; Reference</span>
+            <span class="docs-card-title">Configuration &amp; CLI</span>
+            <span class="docs-card-desc">Command-line flags, environment variables, runtime directory layout, and LLM provider pooling.</span>
+          </a>
+          <a class="docs-card" href="/docs/building">
+            <span class="docs-card-kicker">04 &middot; Developers</span>
+            <span class="docs-card-title">Building from Source</span>
+            <span class="docs-card-desc">Prerequisites, compiling the static web UI, Go engine with embedded assets, and Electron desktop shell.</span>
+          </a>
+        </div>
+
+        <h2>Why VirusAI?</h2>
+        <ul>
+          <li><strong>Zero prerequisites, zero Docker:</strong> The engine supervises its own private PostgreSQL 16 cluster via <code>pgkit</code>. No external DB, no containers, and no admin rights required.</li>
+          <li><strong>Fail-closed scope gate:</strong> Every outbound request through the recording proxy is checked against the active task scope and dropped with HTTP <code>403</code> before dialing if unapproved.</li>
+          <li><strong>Dual-platform parity:</strong> Run the exact same workspace in the Electron desktop shell or any modern browser via the embedded Next.js SPA.</li>
+          <li><strong>Local-first privacy:</strong> Engine, database, and proxy bind to loopback (<code>127.0.0.1</code>) by default with zero telemetry.</li>
+        </ul>
+
+        <h2>Network Ports</h2>
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Port</th>
+                <th>Service</th>
+                <th>Protocol</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>8790</code></td>
+                <td>Core Engine API &amp; Web UI</td>
+                <td>HTTP, SSE, WebSocket</td>
+                <td>REST endpoints (<code>/api/v1/*</code>), metrics (<code>/metrics</code>), terminal PTY WebSocket, static SPA.</td>
+              </tr>
+              <tr>
+                <td><code>8791</code></td>
+                <td>Recording Intercept Proxy</td>
+                <td>HTTP / HTTPS (MitM)</td>
+                <td>Traffic capture, Repeater, live interception queue, and fail-closed scope gate.</td>
+              </tr>
+              <tr>
+                <td><code>8792</code></td>
+                <td>Embedded PostgreSQL 16</td>
+                <td>PostgreSQL</td>
+                <td>Loopback-only cluster managed by <code>pgkit</code> with <code>fsync=on</code> durability.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>If any default port is already occupied, VirusAI automatically probes and assigns the next free port.</p>
+
+        <h2>Quick Start</h2>
+        <h3>Option A — Desktop Release (No Source Build)</h3>
+        <ol>
+          <li>Download the Windows installer or portable zip from the <a href="/#download">Downloads</a> section and verify its checksum against the published <code>SHA256</code>.</li>
+          <li>Launch VirusAI. First startup initializes the embedded PostgreSQL cluster (typically ~40 seconds to a few minutes depending on disk speed). Subsequent launches adopt the existing cluster in a few seconds.</li>
+          <li>Create your master password (minimum 12 characters). The desktop shell injects the setup token automatically.</li>
+        </ol>
+
+        <h3>Option B — Linux Standalone Engine Bundle</h3>
+        <div class="docs-code-wrap">
+          <div class="docs-code-head"><span>shell</span><button class="docs-copy-btn" onclick="copyDocsCode(this)">Copy</button></div>
+          <pre><code>unzip virusai-*-linux-amd64.zip
+cd virusai-*-linux-amd64
+./start.sh
+# Open http://127.0.0.1:8790 (setup token is printed to the console)</code></pre>
+        </div>
+
+        <h3>Option C — Run Headless from Source</h3>
+        <div class="docs-code-wrap">
+          <div class="docs-code-head"><span>powershell</span><button class="docs-copy-btn" onclick="copyDocsCode(this)">Copy</button></div>
+          <pre><code>go build -tags embedui -o virusai.exe .\cmd\virusai
+.\virusai.exe -addr 127.0.0.1:8790 -proxy 127.0.0.1:8791 -data "$env:APPDATA\VirusAI\data"</code></pre>
+        </div>
+
+        <div class="docs-callout amber">
+          <div class="docs-callout-title">Authorized Testing &amp; Unsigned Beta Notice</div>
+          <p>Run VirusAI only against systems you own or have explicit written authorization to assess. Beta builds are currently unsigned, so Windows SmartScreen may warn on first launch (<em>More info &rarr; Run anyway</em>).</p>
+        </div>
+
+        <h2>Desktop vs. Web Parity</h2>
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Subsystem</th>
+                <th>Desktop (Electron 45)</th>
+                <th>Web (Next.js 16 SPA)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Terminal</td>
+                <td>Native ConPTY / WinPTY</td>
+                <td><code>@xterm/xterm</code> over <code>/api/pty</code> WebSocket</td>
+              </tr>
+              <tr>
+                <td>Filesystem</td>
+                <td>Jailed IPC bridge (<code>fsbridge.ts</code>)</td>
+                <td>Jailed REST API (<code>/api/workspace/*</code>)</td>
+              </tr>
+              <tr>
+                <td>Folder Picker</td>
+                <td>Native OS dialog</td>
+                <td>Server-side folder browser modal</td>
+              </tr>
+              <tr>
+                <td>Browser</td>
+                <td><code>WebContentsView</code> Chromium tabs</td>
+                <td>Sandboxed proxy-rewriter view</td>
+              </tr>
+              <tr>
+                <td>Operation Mode</td>
+                <td>100% local</td>
+                <td>100% local (loopback only)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="docs-pager">
+          <a href="/">
+            <span class="docs-pager-label">&larr; Back</span>
+            <span class="docs-pager-title">Landing Page</span>
+          </a>
+          <a href="/docs/architecture" class="next">
+            <span class="docs-pager-label">Next &rarr;</span>
+            <span class="docs-pager-title">System Architecture</span>
+          </a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="nav-brand">
+            <img src="/assets/logo.svg" alt="VirusAI Logo">
+            <span class="nav-brand-text">VirusAI</span>
+          </a>
+          <p>An autonomous, sovereign offensive-security workspace engineered for professional penetration testing, bug bounty researchers, and red teams.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <ul>
+            <li><a href="/docs">Overview &amp; Quick Start</a></li>
+            <li><a href="/docs/architecture">Architecture</a></li>
+            <li><a href="/docs/subsystems">Core Subsystems</a></li>
+            <li><a href="/docs/configuration">Configuration &amp; CLI</a></li>
+            <li><a href="/docs/building">Building from Source</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Security &amp; Community</h4>
+          <ul>
+            <li><a href="/security">Security Policy &amp; VDP</a></li>
+            <li><a href="https://github.com/abdelrhmansilem/VirusAI">GitHub Repository</a></li>
+            <li><a href="https://github.com/abdelrhmansilem/VirusAI/security/advisories/new">Report a Vulnerability</a></li>
+            <li><a href="mailto:abdelrhmansleem998@gmail.com">Contact Developer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 VirusAI. Developed by Abdelrhman Silem. Licensed under GNU AGPL-3.0.</div>
+        <div>Security &amp; Inquiries: <a href="mailto:abdelrhmansleem998@gmail.com" class="footer-email-link">abdelrhmansleem998@gmail.com</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+  <script>
+    function copyDocsCode(btn) {
+      const code = btn.closest('.docs-code-wrap').querySelector('code').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      });
+    }
+  </script>
+</body>
+</html>
