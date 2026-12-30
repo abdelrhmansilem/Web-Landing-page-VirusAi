@@ -186,223 +186,35 @@
     </div>
   </section>
 
-  <!-- Comprehensive Documentation Section (Operator Field Guide) -->
-  <section id="docs" class="docs-section">
+  <!-- Documentation & Security Callout Strip -->
+  <section id="resources" class="resources-section">
     <div class="container">
       <div class="section-editorial-header">
-        <span class="section-editorial-tag">Operator Field Guide</span>
-        <h2 class="section-editorial-title">Documentation &amp; Runbook</h2>
-        <p style="margin-top: 8px;">Technical reference and operational standards for VirusAI v0.1.0-beta.1.</p>
+        <span class="section-editorial-tag">Documentation &amp; Trust</span>
+        <h2 class="section-editorial-title">Built to be inspected, run, and audited</h2>
+        <p style="margin-top: 8px;">Full technical documentation and our open, unpaid Vulnerability Disclosure Program live on dedicated pages.</p>
       </div>
 
-      <div class="docs-layout">
-        <!-- Sidebar Navigation Tabs -->
-        <div class="docs-nav-pills">
-          <button class="doc-tab-btn active" data-doc="setup">
-            <span>01. Setup &amp; First Run</span>
-            <span class="doc-tab-arrow">&rarr;</span>
-          </button>
-          <button class="doc-tab-btn" data-doc="scope">
-            <span>02. Fail-Closed Scope Gate</span>
-            <span class="doc-tab-arrow">&rarr;</span>
-          </button>
-          <button class="doc-tab-btn" data-doc="copilot">
-            <span>03. Omni Agent Copilot</span>
-            <span class="doc-tab-arrow">&rarr;</span>
-          </button>
-          <button class="doc-tab-btn" data-doc="storage">
-            <span>04. Storage &amp; Secrets</span>
-            <span class="doc-tab-arrow">&rarr;</span>
-          </button>
-          <button class="doc-tab-btn" data-doc="troubleshoot">
-            <span>05. Troubleshooting &amp; Ports</span>
-            <span class="doc-tab-arrow">&rarr;</span>
-          </button>
-          <button class="doc-tab-btn" data-doc="feedback">
-            <span>06. Feedback &amp; Contact</span>
-            <span class="doc-tab-arrow">&rarr;</span>
-          </button>
-        </div>
-
-        <!-- Documentation Content Panels -->
-        <div class="docs-content-container">
-          <!-- Panel 1: Setup & First Run -->
-          <div id="doc-setup" class="doc-panel active">
-            <span class="doc-spec-badge">LIFECYCLE &middot; ZERO PREREQUISITES</span>
-            <h3>Installation &amp; Cold Boot</h3>
-            <p class="doc-lead">
-              VirusAI ships as a self-contained executable that supervises its own private PostgreSQL 16 cluster. No external dependencies, admin rights, or database installations required.
-            </p>
-
-            <div class="doc-block">
-              <h4>1. Choose Your Distribution Package</h4>
-              <p>
-                - <strong>Setup Installer (.exe):</strong> Installs to user application directory, establishes desktop shortcuts, and registers file associations.<br>
-                - <strong>Portable (.exe):</strong> Standalone executable. Run directly from any directory or removable drive without system modification.
-              </p>
-            </div>
-
-            <div class="doc-block">
-              <h4>2. Cold Start Execution (30-45 Seconds)</h4>
-              <p>
-                Upon initial launch, the Go engine automatically provisions a private PostgreSQL 16 cluster under <code>%APPDATA%\VirusAI\data\pg</code>, runs baseline migrations, generates root CA certificates, and spawns the recording proxy on <code>127.0.0.1:8791</code>.
-              </p>
-            </div>
-
-            <div class="doc-block">
-              <h4>3. Frictionless Desktop Auto-Login</h4>
-              <p>
-                The native Desktop shell acquires an ephemeral engine authentication token on startup and navigates directly into the IDE workspace. Subsequent warm launches adopt the existing cluster in under 5 seconds.
-              </p>
-            </div>
+      <div class="resources-grid">
+        <a href="/docs" class="resource-card">
+          <div class="resource-card-top">
+            <span class="card-badge">Multi-Page Docs</span>
+            <span class="resource-arrow">&rarr;</span>
           </div>
+          <h3>Operator &amp; Developer Docs</h3>
+          <p>Architecture, core subsystems, fail-closed scope gate, CLI flags, environment variables, and building from source.</p>
+          <span class="resource-meta">/docs &middot; 5 guides</span>
+        </a>
 
-          <!-- Panel 2: Fail-Closed Scope Gate -->
-          <div id="doc-scope" class="doc-panel">
-            <span class="doc-spec-badge">GOVERNANCE &middot; TARGET PROTECTION</span>
-            <h3>Fail-Closed Scope Gate</h3>
-            <p class="doc-lead">
-              The fundamental safety guarantee of VirusAI: out-of-scope network traffic is terminated before a socket connection or DNS query can ever occur.
-            </p>
-
-            <div class="doc-block">
-              <h4>Strict Ingress / Egress Validation</h4>
-              <p>
-                All traffic initiated by the embedded browser, automated tools, or autonomous agents routes through the internal proxy (<code>127.0.0.1:8791</code>). The proxy inspects the destination against declared project scope rules.
-              </p>
-            </div>
-
-            <div class="doc-block">
-              <h4>Zero Scope Slip Policy</h4>
-              <p>
-                Any request directed toward an unapproved host is immediately rejected with <code>403 Forbidden (Out of Scope)</code>. There is no bypass toggle in the UI, guaranteeing that operators and agents remain fully compliant with engagement boundaries.
-              </p>
-            </div>
-
-            <div class="doc-block">
-              <h4>Scope Definition</h4>
-              <p>
-                Operators define target IP ranges, CIDR blocks, or wildcards (e.g. <code>*.target.com</code>) inside project settings or directly within the Proxy Workbench tab.
-              </p>
-            </div>
+        <a href="/security" class="resource-card highlight">
+          <div class="resource-card-top">
+            <span class="card-badge">Unpaid VDP</span>
+            <span class="resource-arrow">&rarr;</span>
           </div>
-
-          <!-- Panel 3: Omni Agent Copilot -->
-          <div id="doc-copilot" class="doc-panel">
-            <span class="doc-spec-badge">AUTONOMOUS ASSISTANT &middot; MULTI-SURFACE</span>
-            <h3>Omni Agent HUD (Ctrl+Space)</h3>
-            <p class="doc-lead">
-              An integrated reasoning engine with simultaneous multi-surface awareness across code, terminal buffers, browser DOM, and HTTP proxy history.
-            </p>
-
-            <div class="doc-block">
-              <h4>Non-Intrusive Ergonomic HUD</h4>
-              <p>
-                Press <code>Ctrl+Space</code> at any time to summon or dismiss the Omni Agent HUD. The assistant dynamically squeezes the workspace horizontally instead of covering active code or terminal scrollback.
-              </p>
-            </div>
-
-            <div class="doc-block">
-              <h4>Evidence Before Assertion</h4>
-              <p>
-                The AI agent never hallucinates vulnerabilities. A finding is only registered when supported by reproducible evidence: control request, attack request, isolated difference diff, and replay confirmation.
-              </p>
-            </div>
-
-            <div class="doc-block">
-              <h4>Disposable Identity Automation</h4>
-              <p>
-                Built-in disposable email mailbox provisioning with background OTP and magic-link extraction. Enables automated testing of registration flows, password resets, and BOLA/IDOR authorization flaws.
-              </p>
-            </div>
-          </div>
-
-          <!-- Panel 4: Storage & Secrets -->
-          <div id="doc-storage" class="doc-panel">
-            <span class="doc-spec-badge">SOVEREIGNTY &middot; LOCAL ENCRYPTION</span>
-            <h3>Local Persistence &amp; Privacy</h3>
-            <p class="doc-lead">
-              VirusAI operates on a strict zero-telemetry architecture. All target data, credentials, and traffic streams remain entirely on your local machine.
-            </p>
-
-            <div class="doc-block">
-              <h4>Filesystem Layout</h4>
-              <p>
-                All operational state lives under <code>%APPDATA%\VirusAI\</code>:
-              </p>
-              <div class="doc-code-row">
-                %APPDATA%\VirusAI\<br>
-                ├── data\pg\ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Private PostgreSQL 16 cluster<br>
-                ├── data\traffic\ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Recorded exchanges &amp; CA certificates<br>
-                ├── settings.json &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Loopback ports &amp; workspace preferences<br>
-                └── engine.log &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Internal supervisor diagnostics
-              </div>
-            </div>
-
-            <div class="doc-block">
-              <h4>Encrypted Secrets Store</h4>
-              <p>
-                Third-party LLM API keys (OpenAI, Anthropic, OpenRouter, local Ollama) and proxy private keys are encrypted at rest using AES-256-GCM.
-              </p>
-            </div>
-          </div>
-
-          <!-- Panel 5: Troubleshooting & Ports -->
-          <div id="doc-troubleshoot" class="doc-panel">
-            <span class="doc-spec-badge">DIAGNOSTICS &middot; PORT MANAGEMENT</span>
-            <h3>Port Configuration &amp; Runbook</h3>
-            <p class="doc-lead">
-              VirusAI isolates its background processes strictly to loopback interfaces (<code>127.0.0.1</code>) to prevent collisions with host firewalls or external suites.
-            </p>
-
-            <div class="doc-block">
-              <h4>Default Loopback Ports</h4>
-              <p>
-                - <strong>8790:</strong> Engine HTTP API &amp; Embedded Web UI<br>
-                - <strong>8791:</strong> Security Recording MitM Proxy<br>
-                - <strong>8792:</strong> Private Embedded PostgreSQL Cluster
-              </p>
-            </div>
-
-            <div class="doc-block">
-              <h4>Handling Port Conflicts</h4>
-              <p>
-                If ports 8790–8792 are occupied by other developer tools, customize the port mappings in <code>%APPDATA%\VirusAI\settings.json</code>:
-              </p>
-              <div class="doc-code-row">
-                { "engine_port": 8890, "proxy_port": 8891, "pg_port": 8892 }
-              </div>
-            </div>
-
-            <div class="doc-block">
-              <h4>HTTPS Proxy Certificate Installation</h4>
-              <p>
-                To intercept and inspect HTTPS traffic, install the dynamically generated root CA into your system certificate store: <code>%APPDATA%\VirusAI\data\traffic\ca.crt</code>.
-              </p>
-            </div>
-          </div>
-
-          <!-- Panel 6: Feedback & Contact -->
-          <div id="doc-feedback" class="doc-panel">
-            <span class="doc-spec-badge">COMMUNITY &middot; DIRECT SUPPORT</span>
-            <h3>Evaluation, Bug Reports &amp; Contact</h3>
-            <p class="doc-lead">
-              We welcome evaluation feedback, bug reports, and operational inquiries from security researchers and red teams.
-            </p>
-
-            <div class="doc-block">
-              <h4>Direct Operator Support</h4>
-              <p>
-                For technical issues, bug reports, or feature recommendations, reach out directly via email:
-              </p>
-              <div class="doc-contact-highlight">
-                <strong>Email:</strong> <a href="mailto:abdelrhmansleem998@gmail.com">abdelrhmansleem998@gmail.com</a><br>
-                <strong>Lead Developer:</strong> Abdelrhman Silem<br>
-                <strong>Response Window:</strong> High priority response for security evaluation findings and bug reports.
-              </div>
-            </div>
-          </div>
-        </div>
+          <h3>Security Policy &amp; VDP</h3>
+          <p>Anyone is welcome to review the code and responsibly disclose vulnerabilities privately. Voluntary, unpaid program with recognition.</p>
+          <span class="resource-meta">/security &middot; Safe harbor included</span>
+        </a>
       </div>
     </div>
   </section>

@@ -1217,3 +1217,100 @@ code, pre {
     text-align: center;
   }
 }
+
+/* ==========================================================================
+   Landing Page Resources Strip (links to /docs and /security)
+   ========================================================================== */
+.resources-section {
+  position: relative;
+  z-index: 2;
+  padding: 96px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 36px;
+}
+
+.resource-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 32px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
+}
+
+.resource-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-medium);
+  transform: translateY(-2px);
+}
+
+.resource-card.highlight {
+  border-color: var(--border-red);
+  background: linear-gradient(180deg, rgba(200, 16, 46, 0.08), var(--bg-card));
+}
+
+.resource-card.highlight:hover {
+  border-color: var(--color-red);
+}
+
+.resource-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.resource-arrow {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.resource-card:hover .resource-arrow {
+  color: var(--text-primary);
+  transform: translateX(4px);
+}
+
+.resource-card h3 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.resource-card p {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.resource-meta {
+  margin-top: auto;
+  padding-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #ff6b81;
+}
+
+@media (max-width: 768px) {
+  .resources-section {
+    padding: 68px 0;
+  }
+
+  .resources-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .resource-card {
+    padding: 24px;
+  }
+}
